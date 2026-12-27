@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const ctx=vm.createContext({Intl,URLSearchParams,setTimeout:fn=>fn()});
+vm.runInContext(require('node:fs').readFileSync('engine.js','utf8'),ctx);
+assert.equal(ctx.names('r/Tech,tech,Webdev').join(','),'tech,webdev');
+assert.throws(()=>ctx.names('../bad'));
+assert.throws(()=>ctx.names('ab,bc,cd,de'));
+assert.equal(ctx.median([1,2,3,9999]),2.5);
+const posts=[1,3,900].map(score=>({score,time:1704067200,comments:3}));
+const run=(zone,w,min,n)=>ctx.summarize(posts,zone,w,min,'median',n);
+assert.equal(run('America/New_York',1,0,3).ranked[0].day,'Sun');
+assert.equal(run('Asia/Kolkata',1,0,3).ranked[0].hour,5);
+assert.equal(run('UTC',3,0,3).ranked[0].median,3);
+assert.equal(run('UTC',3,2,3).ranked.length,0);
+assert.equal(run('UTC',6,901,1).avg,0);
+assert.equal(run('UTC',2,0,1).slots.length,84);
+(async()=>{
+ ctx.fetch=async()=>({ok:false,status:429});
+ await assert.rejects(ctx.collect('demo','month',50,null,()=>{}),/rate limit/);
+ let pages=0;
+ ctx.fetch=async()=>({ok:true,json:async()=>({data:{after:'same',children:['a','b',String(++pages)].map(id=>({data:{id,score:5,created_utc:1,subreddit:'demo'}}))}})});
+ const result=await ctx.collect('demo','year',500,null,()=>{});
+ assert.equal(result.length,4);assert.equal(pages,2);
+ console.log('Engine tests passed');
+})();

@@ -1,0 +1,62 @@
+name: Chrome extension
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --check popup.js
+          node tests.js
+          pip install playwright cairosvg
+          playwright install chromium
+          mkdir -p extension/icons screens
+          cp manifest.json popup.* style.css engine.js mark.svg LICENSE extension/
+          python - <<'PY'
+          import cairosvg
+          for n in [16,32,48,128]:
+              cairosvg.svg2png(url='mark.svg',write_to=f'extension/icons/{n}.png',output_width=n,output_height=n)
+          PY
+          xvfb-run -a python browser.py
+          cd extension
+          zip -qr ../ThreadTide.zip .
+      - name: Check anonymous Reddit availability
+        run: |
+          curl --max-time 12 -sS -A 'chrome:threadtide:1.0 (public availability check)' -w 'HTTP %{http_code}\n' -o /tmp/public.json 'https://www.reddit.com/r/webdev/top.json?t=month&limit=1' || true
+          jq -e '.data.children | length > 0' /tmp/public.json 2>/dev/null || echo 'Live response unavailable'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThreadTide
+          path: |
+            ThreadTide.zip
+            extension/icons/
+            screens/
+  publish:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release ThreadTide 1.0 preview'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ThreadTide
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r extension/icons .
+          git add icons screens
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Include generated launcher icons and Chromium captures' || git diff --cached --quiet
+          git push origin HEAD:main
+          git archive --format=zip --prefix=ThreadTide/ -o ThreadTide-Source.zip HEAD
+          sha256sum ThreadTide*.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create v1.0.0-preview.1 --target "$(git rev-parse HEAD)" --prerelease --title 'ThreadTide · 1.0 Preview' --notes 'By Shanmukh Sharma. Extract ThreadTide.zip, enable Developer mode in Chrome and Load unpacked. Demo data works offline. Reddit may restrict anonymous access.' ThreadTide*.zip SHA256SUMS

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ThreadTide</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="popup.js"></script></head>
+<body>
+<header><img src="mark.svg" width="43" height="43" alt=""><h1>ThreadTide</h1><button id="theme">Light</button><button id="expand">Open tab ↗</button></header>
+<main>
+<form id="form">
+<label for="subs">Communities · compare up to three</label>
+<div class="row"><input required id="subs" placeholder="SideProject, startups, webdev" maxlength="76" autocomplete="off"><button id="scan" class="cta">Analyze</button><button type="button" hidden id="cancel">Stop</button></div>
+<div class="row"><label>Scan preset<select id="preset"><option value="quick">Quick · 100</option><option value="deep">Deep · 500</option><option value="viral">Viral · 2k+</option><option value="custom">Custom</option></select></label><label>Timezone<select id="zone"></select></label></div>
+<details id="advanced"><summary>Scan settings</summary><div class="row"><label>Period<select id="period"><option>week</option><option selected>month</option><option>year</option><option>all</option></select></label><label>Post limit<input type="number" id="limit" required min="50" max="2000" step="50" value="100"></label><label>Min score<input id="min" type="number" required min="0" value="100"></label></div></details>
+</form>
+<div class="row"><span id="status" role="status">Explore a sample or enter a subreddit.</span><button id="demo">Try demo</button></div>
+<progress hidden id="progress"></progress>
+<section id="results" hidden>
+<div id="stamp"></div>
+<div class="row"><label>Rank by<select id="metric"><option value="count">Post count</option><option value="median">Median score</option><option value="comments">Median comments</option><option value="mean">Mean score</option></select></label><label>Window<select id="width"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label><label>Min posts / slot<select id="threshold"><option>1</option><option selected>3</option><option>5</option><option>10</option></select></label></div>
+<div id="cards"></div>
+<article><div class="row"><h2 id="heading"></h2><button id="copy">Copy summary</button><button id="csv">CSV ↓</button></div>
+<div id="top"></div><div id="heat"></div>
+<small>Local hours · brighter cells rank higher · dotted cells have too few posts. Select a cell to inspect it.</small></article>
+<div class="row"><h2 id="selection">Posts</h2><button id="clear">Show all</button></div><div id="posts"></div><button id="more">Show more</button>
+</section>
+<footer>ThreadTide by Shanmukh Sharma <button id="forget">Clear local data</button></footer>
+</main></body></html>
