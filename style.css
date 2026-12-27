@@ -2,7 +2,7 @@
 :root{color-scheme:dark;--bg:#0a1020;--panel:#111c30;--field:#192740;--ink:#f4f7ff;--muted:#acbbd2;--line:#2a3a54;--mint:#60ebce;--hot:#ffab81}
 :root.light{color-scheme:light;--bg:#eef4f7;--panel:#fff;--field:#f2f6fb;--ink:#142338;--muted:#4a607a;--line:#d5deea;--mint:#006e62;--hot:#994614}
 body{width:580px;margin:auto;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-@media(min-width:800px){body{width:min(920px,94vw)}}@media(max-width:579px){body{width:100%}}
+@media(min-width:800px){body{width:min(920px,94vw)}}@media(max-width:579px) and (display-mode:browser){body{width:100%;min-width:320px}}
 header,.row,footer{display:flex;align-items:center;gap:9px}
 header{padding:15px 20px;border-bottom:1px solid var(--line);background:linear-gradient(105deg,var(--panel),var(--field))}
 h1,h2{margin:0 auto 0 0;letter-spacing:-.045em}h1{font-size:23px}h2{font-size:17px;overflow-wrap:anywhere}

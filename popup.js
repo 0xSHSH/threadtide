@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const node=(type,text)=>{const el=document.createElement(type);el.textContent=text;return el};
 const storage=chrome.storage.local;
+if(location.protocol==='chrome-extension:' && !location.search && innerWidth<320)document.body.style.width='580px';
 let data=[],active=0,selected=null,stats=[],controller,shown=20;
 const settings=['subs','preset','period','limit','min','zone','metric','width','threshold'];
 const prefs=()=>Object.fromEntries(settings.map(k=>[k,$(k).value]));
@@ -17,7 +18,7 @@ function theme(light){
  $('theme').textContent=light?'Dark':'Light';
 }
 $('theme').onclick=()=>{theme(!document.documentElement.classList.contains('light'));storage.set({light:document.documentElement.classList.contains('light')})};
-$('expand').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('popup.html')});
+$('expand').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('popup.html?tab')});
 $('preset').onchange=()=>{
  const preset={quick:['month',100,100],deep:['year',500,1000],viral:['year',500,2000]}[$('preset').value];
  if(preset){[$('period').value,$('limit').value,$('min').value]=preset;$('width').value=2;render()}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="450" viewBox="0 0 1560 450">
+<title>ThreadTide — Reddit posting patterns</title>
+<defs><linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#091123"/><stop offset="1" stop-color="#193750"/></linearGradient><clipPath id="edge"><rect width="1560" height="450" rx="38"/></clipPath></defs>
+<g clip-path="url(#edge)"><rect width="1560" height="450" fill="url(#bg)"/>
+<circle cx="1250" cy="187" r="113" fill="#ff996b"/>
+<path d="M760 315 Q960 60 1140 243 T1630 130 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="1" stroke-width="3"/>
+<path d="M760 325 Q960 75 1140 250 T1630 144 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.955" stroke-width="3"/>
+<path d="M760 335 Q960 90 1140 257 T1630 158 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.91" stroke-width="3"/>
+<path d="M760 345 Q960 105 1140 264 T1630 172 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.865" stroke-width="3"/>
+<path d="M760 355 Q960 120 1140 271 T1630 186 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.8200000000000001" stroke-width="3"/>
+<path d="M760 365 Q960 135 1140 278 T1630 200 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.775" stroke-width="3"/>
+<path d="M760 375 Q960 150 1140 285 T1630 214 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.73" stroke-width="3"/>
+<path d="M760 385 Q960 165 1140 292 T1630 228 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.685" stroke-width="3"/>
+<path d="M760 395 Q960 180 1140 299 T1630 242 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.64" stroke-width="3"/>
+<path d="M760 405 Q960 195 1140 306 T1630 256 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.595" stroke-width="3"/>
+<path d="M760 415 Q960 210 1140 313 T1630 270 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.55" stroke-width="3"/>
+<path d="M760 425 Q960 225 1140 320 T1630 284 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.505" stroke-width="3"/>
+<path d="M760 435 Q960 240 1140 327 T1630 298 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.45999999999999996" stroke-width="3"/>
+<path d="M760 445 Q960 255 1140 334 T1630 312 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.41500000000000004" stroke-width="3"/>
+<path d="M760 455 Q960 270 1140 341 T1630 326 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.37" stroke-width="3"/>
+<path d="M760 465 Q960 285 1140 348 T1630 340 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.32500000000000007" stroke-width="3"/>
+<path d="M760 475 Q960 300 1140 355 T1630 354 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.28" stroke-width="3"/>
+<path d="M760 485 Q960 315 1140 362 T1630 368 V500H760Z" fill="#102338" stroke="#60ebce" stroke-opacity="0.235" stroke-width="3"/>
+<g transform="translate(82 62) scale(.35)"><rect x="4" y="4" width="248" height="248" rx="64" fill="#101c32"/><circle cx="157" cy="85" r="36" fill="#ff996b"/><path d="M37 140Q82 68 127 125T219 112M40 182Q82 120 127 170T216 158" fill="none" stroke="#60ebce" stroke-width="19" stroke-linecap="round"/></g>
+<g font-family="Arial,sans-serif"><text x="195" y="116" fill="#71ecd2" letter-spacing="5" font-weight="bold" font-size="24">REDDIT ANALYTICS</text><text x="80" y="284" font-size="119" font-weight="bold" letter-spacing="-6" fill="#f5f9ff">ThreadTide</text><text x="90" y="367" fill="#c6d7ea" font-size="34">Find the rhythm of your community.</text></g></g></svg>

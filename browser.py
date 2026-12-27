@@ -38,7 +38,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     p.route('https://www.reddit.com/**',mock)
     p.fill('#subs','example,limited')
     p.click('#scan')
-    p.wait_for_function("document.querySelector('#status').textContent.includes('rate limit')")
+    p.locator('#status').filter(has_text='rate limit').wait_for()
     assert p.locator('#posts b').count()==0
     assert 'literal' in p.inner_text('#posts')
     assert 'Too few' in p.inner_text('#top')
@@ -46,6 +46,6 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     p.wait_for_selector('#posts a')
     assert 'Cached' in p.inner_text('#status')
     p.set_input_files('#file',{'name':'example.json','mimeType':'application/json','buffer':json.dumps({'data':{'children':[{'data':{'subreddit':'example','id':'a','title':'Local post','score':3,'created_utc':1704067200}}]}}).encode()})
-    p.wait_for_function("document.querySelector('#stamp').textContent.includes('IMPORTED')")
+    p.locator('#stamp').filter(has_text='IMPORTED').wait_for()
     assert 'Local post' in p.inner_text('#posts')
     ctx.close()
