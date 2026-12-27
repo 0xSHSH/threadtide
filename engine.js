@@ -50,3 +50,19 @@ async function collect(sub,period,limit,signal,onPage){
  if(!seen.size)throw Error('No public posts returned for r/'+sub+'.');
  return [...seen.values()];
 }
+
+function readListing(json){
+ const children=json?.data?.children;
+ if(!Array.isArray(children)||children.length>6000)throw Error('Choose a Reddit listing with up to 6,000 posts.');
+ const grouped=new Map();
+ for(const row of children){
+  const p=row?.data;
+  if(typeof p?.subreddit!=='string'||!/^\w{2,21}$/.test(p.subreddit)||typeof p.id!=='string'||!/^[a-z0-9]+$/i.test(p.id)||!Number.isSafeInteger(p.score)||!Number.isFinite(p.created_utc)||p.created_utc<0||p.created_utc>4102444800)continue;
+  const sub=p.subreddit.toLowerCase();
+  if(!grouped.has(sub))grouped.set(sub,new Map());
+  if(grouped.size>3)throw Error('Choose a listing with up to three communities.');
+  grouped.get(sub).set(p.id,{id:p.id,title:String(p.title||'Untitled').slice(0,300),time:p.created_utc,score:p.score,comments:Number.isSafeInteger(p.num_comments)?p.num_comments:0});
+ }
+ if(!grouped.size)throw Error('No valid Reddit posts found in that file.');
+ return Array.from(grouped,([sub,rows])=>({sub,posts:[...rows.values()],period:'file sample',imported:true}));
+}

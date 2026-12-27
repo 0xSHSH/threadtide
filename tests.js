@@ -23,3 +23,6 @@ assert.equal(run('UTC',2,0,1).slots.length,84);
  assert.equal(result.length,4);assert.equal(pages,2);
  console.log('Engine tests passed');
 })();
+assert.throws(()=>ctx.readListing({}));
+const sample={data:{id:'p1',subreddit:'Demo',score:7,created_utc:1704067200}};
+assert.equal(ctx.readListing({data:{children:[sample,sample]}})[0].posts.length,1);

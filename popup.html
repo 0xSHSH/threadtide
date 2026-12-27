@@ -9,7 +9,7 @@
 <div class="row"><label>Scan preset<select id="preset"><option value="quick">Quick · 100</option><option value="deep">Deep · 500</option><option value="viral">Viral · 2k+</option><option value="custom">Custom</option></select></label><label>Timezone<select id="zone"></select></label></div>
 <details id="advanced"><summary>Scan settings</summary><div class="row"><label>Period<select id="period"><option>week</option><option selected>month</option><option>year</option><option>all</option></select></label><label>Post limit<input type="number" id="limit" required min="50" max="2000" step="50" value="100"></label><label>Min score<input id="min" type="number" required min="0" value="100"></label></div></details>
 </form>
-<div class="row"><span id="status" role="status">Explore a sample or enter a subreddit.</span><button id="demo">Try demo</button></div>
+<div class="row"><span id="status" role="status">Explore a sample or enter a subreddit.</span><button id="import">Import JSON</button><input type="file" hidden id="file" accept=".json,application/json"><button id="demo">Try demo</button></div>
 <progress hidden id="progress"></progress>
 <section id="results" hidden>
 <div id="stamp"></div>

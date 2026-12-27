@@ -37,7 +37,7 @@ $('form').onsubmit=async e=>{
  const timer=setTimeout(()=>controller?.abort(),100000);
  $('progress').hidden=$('cancel').hidden=false;
  $('progress').value=0;$('progress').max=config.limit*subs.length;
- const inputs=document.querySelectorAll('form input,form select,#scan,#demo,#forget');
+ const inputs=document.querySelectorAll('form input,form select,#scan,#demo,#forget,#import');
  inputs.forEach(el=>el.disabled=true);
  try{
   for(const [index,sub] of subs.entries()){
@@ -68,7 +68,7 @@ function render(){
  const key=$('metric').value,w=+$('width').value,minimum=+$('threshold').value;
  stats=data.map(d=>summarize(d.posts,$('zone').value,w,+$('min').value,key,minimum));
  const d=data[active],s=stats[active];
- $('stamp').textContent=(d.demo?'DEMO · simulated data':new Date(d.at).toLocaleString())+' · '+d.period+' · '+$('zone').value+' · score ≥ '+$('min').value;
+ $('stamp').textContent=(d.demo?'DEMO · simulated data':d.imported?'IMPORTED · local file':new Date(d.at).toLocaleString())+' · '+d.period+' · '+$('zone').value+' · score ≥ '+$('min').value;
  $('cards').replaceChildren();
  stats.forEach((a,i)=>{
   const el=node('button','r/'+data[i].sub);
@@ -117,7 +117,7 @@ $('copy').onclick=async()=>{
 };
 $('csv').onclick=()=>{
  const rows=['source,community,period,timezone,min_score,day,start_hour,end_hour,count,median_score,mean_score,median_comments,eligible'];
- stats.forEach((s,i)=>s.slots.forEach(b=>rows.push([data[i].demo?'demo':'reddit',data[i].sub,data[i].period,$('zone').value,Number($('min').value),b.day,b.hour,b.hour+Number($('width').value),b.count,b.median,b.mean,b.comments,b.count>=Number($('threshold').value)].join(','))));
+ stats.forEach((s,i)=>s.slots.forEach(b=>rows.push([data[i].demo?'demo':data[i].imported?'import':'reddit',data[i].sub,data[i].period,$('zone').value,Number($('min').value),b.day,b.hour,b.hour+Number($('width').value),b.count,b.median,b.mean,b.comments,b.count>=Number($('threshold').value)].join(','))));
  const el=node('a','');el.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));el.download='ThreadTide.csv';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000);
 };
 $('forget').onclick=async()=>{await storage.clear();location.reload()};
@@ -141,3 +141,16 @@ async function init(){
  }catch{}
 }
 init().catch(()=>say('Could not restore local data. Clear it and try again.'));
+
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];$('file').value='';
+ if(!file||controller)return;
+ try{
+  if(file.size>8*1024*1024)throw Error('Choose a JSON file under 8 MB.');
+  const groups=readListing(JSON.parse(await file.text()));
+  if(controller)return;
+  data=groups;active=0;$('min').value='0';$('preset').value='custom';render();
+  say('Imported locally. Select a minimum score under Scan settings.');
+ }catch(err){say(err instanceof SyntaxError?'Invalid JSON file.':err.message)}
+};
