@@ -66,3 +66,10 @@ If Reddit returns 403, try a permitted saved listing or the demo. For 429, wait 
 Run `node tests.js` and `node --check popup.js`. The [workflow](.github/workflows/check.yml) builds PNG icons, loads the unpacked extension in Chromium, checks filters and CSV output, simulates API responses and publishes ZIPs with SHA-256 checksums. The separate public endpoint probe is informational.
 
 [Report a bug](https://github.com/0xSHSH/threadtide/issues) with your Chrome version and scan settings. Remove sensitive browsing data before sharing screenshots.
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
